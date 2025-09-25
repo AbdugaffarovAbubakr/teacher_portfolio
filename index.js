@@ -36,3 +36,21 @@ const headerLogoConatiner = document.querySelector('.header__logo-container')
 headerLogoConatiner.addEventListener('click', () => {
   location.href = 'index.html'
 })
+
+// Scroll reveal using IntersectionObserver
+;(function () {
+  const revealEls = document.querySelectorAll('.reveal')
+  if (!('IntersectionObserver' in window) || revealEls.length === 0) return
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal--visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.15 }
+  )
+  revealEls.forEach((el) => observer.observe(el))
+})()
